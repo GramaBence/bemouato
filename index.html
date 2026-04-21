@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Hub | Grama Bence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="cursor"></div>
+
+    <nav class="navbar">
+        <div class="logo">GB</div>
+        <div class="lang-switcher">
+            <button onclick="changeLang('hu')" class="lang-btn active" id="btn-hu">HU</button>
+            <button onclick="changeLang('en')" class="lang-btn" id="btn-en">EN</button>
+            <button onclick="changeLang('de')" class="lang-btn" id="btn-de">DE</button>
+        </div>
+    </nav>
+
+    <div class="loader">
+        <span class="loader-text">BETÖLTÉS...</span>
+    </div>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Projekt</h2>
+            <p id="modalDescription">Leírás...</p>
+        </div>
+    </div>
+
+    <main class="project-container">
+        <section class="project-item" data-color="#0F0F0F" data-text="#FFFFFF">
+            <span class="project-num">01</span>
+            <a href="https://gramabence.github.io/projekt/" target="_blank" class="project-link" 
+               data-hu="Mi az a AI" data-en="What is AI" data-de="Was ist KI">Mi az a AI</a>
+            <button class="info-btn" onclick="openModal(1)">LEÍRÁS</button>
+            <div id="desc-1" style="display:none;" 
+                 data-hu="Az AI alapjait bemutató edukatív oldal." 
+                 data-en="Educational site about AI basics." 
+                 data-de="Bildungsseite über KI-Grundlagen."></div>
+        </section>
+
+        <section class="project-item" data-color="#1A2421" data-text="#D1E8E2">
+            <span class="project-num">02</span>
+            <a href="https://gramabence.github.io/t-mah-t/" target="_blank" class="project-link" 
+               data-hu="Digitális Téma Hét" data-en="Digital Theme Week" data-de="Digitale Themenwoche">Digitális Téma Hét</a>
+            <button class="info-btn" onclick="openModal(2)">LEÍRÁS</button>
+            <div id="desc-2" style="display:none;" 
+                 data-hu="Informatikai és digitális projektek hete." 
+                 data-en="A week of IT and digital projects." 
+                 data-de="Woche der IT- und Digitalprojekte."></div>
+        </section>
+
+        <section class="project-item" data-color="#1C1917" data-text="#F5E1C8">
+            <span class="project-num">03</span>
+            <a href="https://gramabence.github.io/FocusHub/" target="_blank" class="project-link" 
+               data-hu="Focus Hub" data-en="Focus Hub" data-de="Fokuszentrum">Focus Hub</a>
+            <button class="info-btn" onclick="openModal(3)">LEÍRÁS</button>
+            <div id="desc-3" style="display:none;" 
+                 data-hu="Produktivitást segítő központi felület." 
+                 data-en="Central interface for productivity." 
+                 data-de="Zentrale Schnittstelle für Produktivität."></div>
+        </section>
+
+        <section class="project-item" data-color="#121B28" data-text="#A5C9CA">
+            <span class="project-num">04</span>
+            <a href="https://gramabence.github.io/MiniProjekt/" target="_blank" class="project-link" 
+               data-hu="Supabase Notes" data-en="Supabase Notes" data-de="Supabase Notizen">Supabase Notes</a>
+            <button class="info-btn" onclick="openModal(4)">LEÍRÁS</button>
+            <div id="desc-4" style="display:none;" 
+                 data-hu="Modern jegyzetkezelő Supabase backenddel." 
+                 data-en="Modern note manager with Supabase backend." 
+                 data-de="Moderner Notizmanager mit Supabase-Backend."></div>
+        </section>
+
+        <section class="project-item" data-color="#1E1421" data-text="#E7D4EE">
+            <span class="project-num">05</span>
+            <a href="https://gramabence.github.io/portfolio/" target="_blank" class="project-link" 
+               data-hu="Portfólió" data-en="Portfolio" data-de="Portfolio">Portfólió</a>
+            <button class="info-btn" onclick="openModal(5)">LEÍRÁS</button>
+            <div id="desc-5" style="display:none;" 
+                 data-hu="Saját szakmai bemutatkozó oldalam." 
+                 data-en="My professional personal website." 
+                 data-de="Meine professionelle persönliche Website."></div>
+        </section>
+
+        <section class="project-item" data-color="#241A1A" data-text="#FFD3B6">
+            <span class="project-num">06</span>
+            <a href="https://gramabence.github.io/MITS/" target="_blank" class="project-link" 
+               data-hu="MITS" data-en="MITS" data-de="MITS">MITS</a>
+            <button class="info-btn" onclick="openModal(6)">LEÍRÁS</button>
+            <div id="desc-6" style="display:none;" 
+                 data-hu="Egyedi fejlesztésű projektmenedzsment eszköz." 
+                 data-en="Custom developed project management tool." 
+                 data-de="Speziell entwickeltes Projektmanagement-Tool."></div>
+        </section>
+
+        <section class="project-item" data-color="#0D1F1F" data-text="#99F3BD">
+            <span class="project-num">07</span>
+            <a href="https://kovacseduard.github.io/DTH-verseny/" target="_blank" class="project-link" 
+               data-hu="DTH Verseny" data-en="DTH Competition" data-de="DTH Wettbewerb">DTH Verseny</a>
+            <button class="info-btn" onclick="openModal(7)">LEÍRÁS</button>
+            <div id="desc-7" style="display:none;" 
+                 data-hu="DTH országos verseny - I. helyezett pályamű." 
+                 data-en="DTH National Competition - 1st place entry." 
+                 data-de="DTH Nationaler Wettbewerb - 1. Platz Eintrag."></div>
+        </section>
+
+        <section class="project-item" data-color="#1B1B1B" data-text="#B8B8B8">
+            <span class="project-num">08</span>
+            <a href="https://gramabence.github.io/masodfokue/" target="_blank" class="project-link" 
+               data-hu="Másodfokú Egyenlet" data-en="Quadratic Equation" data-de="Quadratische Gleichung">Másodfokú Egyenlet</a>
+            <button class="info-btn" onclick="openModal(8)">LEÍRÁS</button>
+            <div id="desc-8" style="display:none;" 
+                 data-hu="Matematikai számításokat végző webes alkalmazás." 
+                 data-en="Web application for mathematical calculations." 
+                 data-de="Webanwendung für mathematische Berechnungen."></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

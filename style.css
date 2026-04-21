@@ -1,0 +1,37 @@
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+body { font-family: 'Space Grotesk', sans-serif; background-color: #0f0f0f; color: #fff; transition: background-color 1.2s ease; overflow: hidden; }
+
+/* Navbar */
+.navbar { position: fixed; top: 0; width: 100%; padding: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 10001; }
+.logo { font-weight: 800; letter-spacing: 3px; }
+.lang-switcher { display: flex; gap: 15px; }
+.lang-btn { background: none; border: none; color: inherit; font-size: 0.8rem; opacity: 0.3; transition: 0.3s; }
+.lang-btn.active { opacity: 1; font-weight: 800; }
+
+/* Cursor */
+.cursor { width: 20px; height: 20px; background: white; border-radius: 50%; position: fixed; pointer-events: none; z-index: 20001; mix-blend-mode: difference; transition: transform 0.15s ease-out; transform: translate(-50%, -50%); }
+
+/* Project Layout */
+.project-container { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.project-container::-webkit-scrollbar { display: none; }
+.project-item { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; scroll-snap-align: start; }
+.project-num { font-size: 1rem; margin-bottom: 1rem; opacity: 0.4; letter-spacing: 5px; }
+.project-link { font-size: clamp(2rem, 7vw, 6rem); font-weight: 800; text-decoration: none; color: inherit; text-transform: uppercase; text-align: center; opacity: 0.15; transition: 0.6s ease; }
+.project-item:hover .project-link { opacity: 1; letter-spacing: 8px; }
+
+/* Info Button */
+.info-btn { margin-top: 25px; background: none; border: 1px solid currentColor; color: inherit; padding: 10px 25px; font-family: inherit; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.4; transition: 0.3s; }
+.info-btn:hover { opacity: 1; background: white; color: black; }
+
+/* Modal (Pop-up) */
+.modal { display: none; position: fixed; inset: 0; z-index: 20000; background: rgba(0,0,0,0.9); backdrop-filter: blur(15px); justify-content: center; align-items: center; }
+.modal-content { background: #111; padding: 60px; max-width: 600px; width: 90%; border: 1px solid rgba(255,255,255,0.1); position: relative; }
+.close-btn { position: absolute; top: 20px; right: 30px; font-size: 2.5rem; opacity: 0.5; }
+#modalTitle { font-size: 2.5rem; margin-bottom: 20px; text-transform: uppercase; }
+#modalDescription { font-weight: 300; line-height: 1.8; opacity: 0.7; }
+
+/* Loader */
+.loader { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 30000; }
+.loader-text { letter-spacing: 10px; animation: blink 1s infinite alternate; }
+@keyframes blink { from { opacity: 0.2; } to { opacity: 1; } }
+body.loaded .loader { display: none; }
